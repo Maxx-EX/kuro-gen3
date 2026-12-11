@@ -1,0 +1,19 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+local.properties
+.cxx/
+captures/
+output.json
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 产物
+*.apk
+*.aab
+!app/kuro-debug.keystore

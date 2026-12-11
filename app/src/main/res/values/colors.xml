@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kuro_bg">#FF06070A</color>
+    <color name="kuro_bg_deep">#FF030405</color>
+    <color name="kuro_surface">#FF101319</color>
+    <color name="kuro_surface_hi">#FF171C24</color>
+    <color name="kuro_line">#FF262D38</color>
+    <color name="kuro_red">#FFE5484D</color>
+    <color name="kuro_ember">#FFE8A33D</color>
+    <color name="kuro_jade">#FF4FD6B0</color>
+    <color name="kuro_text">#FFE8E6E1</color>
+    <color name="kuro_text_dim">#FF7C8794</color>
+    <color name="kuro_black">#FF000000</color>
+</resources>

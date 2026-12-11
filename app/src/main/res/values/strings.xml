@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KURO GEN3</string>
+    <string name="engine_name">KURO ENGINE · GEN3</string>
+    <string name="engine_sub">玄铁 · 第三代自研 2D 引擎</string>
+    <string name="enter_game">进入战场</string>
+    <string name="feature_matrix">引擎能力矩阵</string>
+    <string name="about">关于</string>
+    <string name="game_title">残 响</string>
+    <string name="game_sub">RESIDUE — 硬核居合竞技场</string>
+</resources>

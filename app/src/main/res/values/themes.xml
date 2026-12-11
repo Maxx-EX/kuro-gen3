@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.Kuro" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/kuro_red</item>
+        <item name="colorOnPrimary">@color/kuro_text</item>
+        <item name="colorPrimaryContainer">#FF2A0F12</item>
+        <item name="colorOnPrimaryContainer">@color/kuro_red</item>
+        <item name="colorSecondary">@color/kuro_ember</item>
+        <item name="colorOnSecondary">#FF14100A</item>
+        <item name="colorTertiary">@color/kuro_jade</item>
+        <item name="android:colorBackground">@color/kuro_bg</item>
+        <item name="colorSurface">@color/kuro_surface</item>
+        <item name="colorSurfaceVariant">@color/kuro_surface_hi</item>
+        <item name="colorOnSurface">@color/kuro_text</item>
+        <item name="colorOnSurfaceVariant">@color/kuro_text_dim</item>
+        <item name="colorOutline">@color/kuro_line</item>
+        <item name="android:windowBackground">@color/kuro_bg</item>
+        <item name="android:statusBarColor">@color/kuro_bg</item>
+        <item name="android:navigationBarColor">@color/kuro_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/kuro_text</item>
+        <item name="android:textColorSecondary">@color/kuro_text_dim</item>
+        <item name="materialButtonStyle">@style/KuroButton</item>
+    </style>
+
+    <style name="Theme.Kuro.Game" parent="Theme.Kuro">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/kuro_black</item>
+        <item name="android:statusBarColor">@color/kuro_black</item>
+        <item name="android:navigationBarColor">@color/kuro_black</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">shortEdges</item>
+    </style>
+
+    <style name="KuroButton" parent="Widget.Material3.Button">
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">4dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/kuro_line</item>
+        <item name="backgroundTint">@color/kuro_surface_hi</item>
+        <item name="android:textColor">@color/kuro_text</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="KuroButton.Primary">
+        <item name="backgroundTint">@color/kuro_red</item>
+        <item name="android:textColor">#FFF7F7F5</item>
+        <item name="strokeColor">#FFB0323A</item>
+    </style>
+
+    <style name="KuroLabel">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.28</item>
+        <item name="android:textColor">@color/kuro_text_dim</item>
+    </style>
+
+    <style name="KuroTitle">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:textColor">@color/kuro_text</item>
+    </style>
+
+</resources>
