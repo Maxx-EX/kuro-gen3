@@ -97,13 +97,15 @@ void k_engine_run(void) {
             continue;
         }
 
+        /* 输入每"渲染帧"只 drain 一次：这样一帧内跑多个逻辑步时，
+         * just_down / just_up 不会被中间步清掉（否则点击会丢）。 */
+        k_input_set_viewport(k_gfx_surface_w(), k_gfx_surface_h(), KURO_VIRTUAL_W, KURO_VIRTUAL_H);
+        k_input_begin_frame(dt);
+
         acc += dt;
         int steps = 0;
         while (acc >= STEP && steps < 8) {
-            k_input_set_viewport(k_gfx_surface_w(), k_gfx_surface_h(), KURO_VIRTUAL_W, KURO_VIRTUAL_H);
-            k_input_begin_frame(STEP);
             if (g_game && g_game->update) g_game->update(STEP);
-            k_input_end_frame();
             acc -= STEP;
             g_time += STEP;
             steps++;
@@ -125,6 +127,7 @@ void k_engine_run(void) {
         /* 游戏层每帧写 flash/hurt，引擎不重置，由游戏自己衰减 */
         k_gfx_end(post);
         k_gfx_swap();
+        k_input_end_frame();
 
         g_frame++;
         g_q_frames++;
