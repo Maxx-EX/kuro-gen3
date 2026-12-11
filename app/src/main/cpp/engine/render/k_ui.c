@@ -51,7 +51,8 @@ static void draw_button_frame(krect r, bool primary, bool pressed) {
 bool k_ui_button(const char* label, krect r, float scale, bool primary) {
     bool pressed = k_input_held(&r);
     draw_button_frame(r, primary, pressed);
-    float th = 8.0f * scale;
+    float isc = scale < 1.0f ? 1.0f : floorf(scale + 0.5f);
+    float th = 8.0f * isc;
     k_ui_text_center(label, r.x + r.w * 0.5f, r.y + (r.h - th) * 0.5f, scale,
                      primary ? kcolor_hex(0xFFF6F2FF) : kcolor_hex(0xDCE1E8FF));
     return k_input_tapped(&r);
@@ -60,7 +61,8 @@ bool k_ui_button(const char* label, krect r, float scale, bool primary) {
 bool k_ui_button_down(const char* label, krect r, float scale, bool primary) {
     bool pressed = k_input_held(&r);
     draw_button_frame(r, primary, pressed);
-    float th = 8.0f * scale;
+    float isc = scale < 1.0f ? 1.0f : floorf(scale + 0.5f);
+    float th = 8.0f * isc;
     k_ui_text_center(label, r.x + r.w * 0.5f, r.y + (r.h - th) * 0.5f, scale,
                      primary ? kcolor_hex(0xFFF6F2FF) : kcolor_hex(0xDCE1E8FF));
     return pressed;

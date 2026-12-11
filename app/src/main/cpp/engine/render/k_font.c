@@ -29,8 +29,18 @@ void k_font_free(k_font* f) {
     memset(f, 0, sizeof(*f));
 }
 
+/* 位图字体只允许整数倍放大：
+ * NEAREST 采样下 0.8x / 1.33x 这类比例会漏列，字会被"啃"掉一笔（N 看成 M）。
+ * 所以所有调用点的小数比例统一归一到 >=1 的整数倍。 */
+static float norm_scale(float scale) {
+    if (!(scale > 0.0f)) return 1.0f;
+    if (scale < 1.0f) return 1.0f;
+    return floorf(scale + 0.5f);
+}
+
 float k_font_measure(const k_font* f, float scale, const char* text) {
     if (!f || !text) return 0.0f;
+    scale = norm_scale(scale);
     int n = 0;
     for (const char* p = text; *p; p++) n++;
     return (float)n * (float)f->cell_w * scale;
@@ -38,6 +48,7 @@ float k_font_measure(const k_font* f, float scale, const char* text) {
 
 float k_font_draw(const k_font* f, float x, float y, float scale, kcolor c, const char* text) {
     if (!f || !f->tex || !text) return x;
+    scale = norm_scale(scale);
     float cw = (float)f->cell_w * scale;
     float ch = (float)f->cell_h * scale;
     float u = (float)f->cell_w / (float)f->tex_w;

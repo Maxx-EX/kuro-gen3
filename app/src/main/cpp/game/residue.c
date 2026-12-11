@@ -1173,7 +1173,7 @@ static void draw_menu(float t) {
     float title_y = 62.0f;
     float bob = sinf(t * 1.2f) * 2.0f;
     k_ui_text_center("RESIDUE", VW * 0.5f, title_y + bob, 3.2f, kcolor_hex(0xF2F0EAFF));
-    k_ui_text_center("KURO ENGINE · GEN3", VW * 0.5f, title_y + 34.0f + bob, 0.95f,
+    k_ui_text_center("KURO ENGINE // GEN3", VW * 0.5f, title_y + 34.0f + bob, 0.95f,
                      kcolor_hex(0xE5484DFF));
     k_ui_text_center("HARDCORE 2D / C11 + KOTLIN", VW * 0.5f, title_y + 46.0f + bob, 0.7f,
                      kcolor_hex(0x6E7987FF));
@@ -1217,7 +1217,7 @@ static void draw_menu(float t) {
         k_platform_notify_config(G.quality, G.sfx);
     }
 
-    k_ui_text_center("MOVE = LEFT STICK   CUT = ATTACK   DASH = I-FRAMES", VW * 0.5f, 254.0f, 0.55f,
+    k_ui_text_center("MOVE: LEFT STICK   CUT: ATTACK   DASH: I-FRAMES", VW * 0.5f, 254.0f, 0.55f,
                      kcolor_rgba(0.45f, 0.52f, 0.62f, 0.9f));
 }
 
