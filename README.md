@@ -45,6 +45,19 @@ python3 tools/pack_assets.py          # 生成 QOI 资源（已提交，可跳�
 
 ---
 
+## AI DIRECTOR：大模型生成的关卡
+
+主页卡片「大模型生成关卡」→ Kotlin 侧请求 `deepseek-v4.1-flash-1017` →
+本地白名单校验 → JNI 注入 → C 引擎解析成波次表，HUD 右上角出现 `AI` 徽标。
+
+- 模型输出必须过校验（`count` 1–20、`types` ∈ {0,1,2}、≤16 波），**脏数据不可能进引擎**
+- 任何一步失败都回落到 `assets/world.json`，游戏照常可玩
+- Key 不写进仓库：`kuro.ai.properties`（gitignore）或 CI Secrets，也可在 App 内长按按钮粘贴
+
+细节见 [`docs/AI-DIRECTOR.md`](docs/AI-DIRECTOR.md)。
+
+---
+
 ## 操作（全触屏，无虚拟键盘）
 
 | 操作 | 说明 |

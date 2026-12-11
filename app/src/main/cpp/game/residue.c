@@ -157,6 +157,7 @@ static struct {
 
     int quality;
     bool sfx;
+    int ai;            /* 1 = 当前关卡由大模型生成 */
 } G;
 
 static k_camera CAM;
@@ -292,11 +293,29 @@ static GLuint make_slash_arc(int size) {
 /* ------------------------------------------------------------------ */
 static void load_world(void) {
     int size = 0;
-    unsigned char* raw = k_asset_read("world.json", &size);
+    unsigned char* raw = NULL;
+    int ai_len = 0;
+    const char* ai = k_engine_ai_world(&ai_len);
+
+    /* 优先使用 AI 生成（Kotlin 侧请求大模型 → 校验 → 注入）的关卡数据 */
+    if (ai && ai_len > 0) {
+        raw = (unsigned char*)malloc((size_t)ai_len + 1);
+        if (raw) {
+            memcpy(raw, ai, (size_t)ai_len);
+            raw[ai_len] = 0;
+            size = ai_len;
+            G.ai = 1;
+        }
+    }
+    if (!raw) {
+        size = 0;
+        raw = k_asset_read("world.json", &size);
+        G.ai = 0;
+    }
     if (!raw) { KLOGW("world.json 缺失，使用内置波次"); return; }
     kjson* root = k_json_parse((const char*)raw, size, &g_arena);
     free(raw);
-    if (!root) { KLOGW("world.json 解析失败"); return; }
+    if (!root) { KLOGW("world.json 解析失败"); G.ai = 0; return; }
 
     const kjson* waves = k_json_get(root, "waves");
     int n = k_json_count(waves);
@@ -313,7 +332,7 @@ static void load_world(void) {
         if (d->ntypes == 0) { d->types[0] = EN_GRUNT; d->ntypes = 1; }
     }
     g_wave_count = n > 0 ? (n < 16 ? n : 16) : 0;
-    KLOGI("world.json 载入 %d 个波次", g_wave_count);
+    KLOGI("%s 载入 %d 个波次", G.ai ? "AI 关卡" : "world.json", g_wave_count);
 }
 
 static void load_assets(void) {
@@ -1077,6 +1096,10 @@ static void draw_hud(void) {
 
     /* 波次 / 分数 */
     char buf[48];
+    if (G.ai) {
+        k_ui_rect(VW - 12.0f - 22.0f, 34.0f, 22.0f, 9.0f, kcolor_rgba(0.20f, 0.55f, 0.62f, 0.85f));
+        k_ui_text_right("AI", VW - 14.0f, 36.0f, 0.62f, kcolor_rgba(1, 1, 1, 1));
+    }
     snprintf(buf, sizeof(buf), "WAVE %02d", G.wave + 1);
     k_ui_text_right(buf, VW - 12.0f, 10.0f, 1.0f, kcolor_hex(0xDCE1E8FF));
     snprintf(buf, sizeof(buf), "SCORE %d", G.score);

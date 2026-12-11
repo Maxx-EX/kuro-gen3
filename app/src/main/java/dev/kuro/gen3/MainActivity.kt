@@ -3,6 +3,9 @@ package dev.kuro.gen3
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.text.InputType
+import android.widget.EditText
+import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityOptionsCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -29,6 +32,13 @@ class MainActivity : AppCompatActivity() {
                 "QUALITY ${qualityName(SettingsStore.quality(this))}   SFX ${onOff(SettingsStore.sfx(this))}"
         }.getOrElse { "—" }
 
+        binding.btnAi.setOnClickListener { onAiGenerate() }
+        binding.btnAiReset.setOnClickListener { onAiReset() }
+        binding.btnAi.setOnLongClickListener {
+            showAiSettings()
+            true
+        }
+
         binding.btnPlay.setOnClickListener { launchGame() }
         binding.btnSpec.setOnClickListener { showSpec() }
         binding.btnAbout.setOnClickListener { showAbout() }
@@ -36,11 +46,89 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        refreshAiStatus()
         binding.tvSpec.text = runCatching {
             "ENGINE  ${NativeBridge.engineVersion()}\n" +
                 "BEST    ${SettingsStore.bestScore(this)}\n" +
                 "QUALITY ${qualityName(SettingsStore.quality(this))}   SFX ${onOff(SettingsStore.sfx(this))}"
         }.getOrElse { "—" }
+    }
+
+    /* ------------------------------------------------------------------
+     * AI 关卡编剧
+     * ---------------------------------------------------------------- */
+    private fun refreshAiStatus() {
+        val world = SettingsStore.aiWorld(this)
+        if (world.isBlank()) {
+            binding.tvAiTag.text = "IDLE"
+            binding.tvAiStatus.text = "当前使用内置关卡 world.json\n长按上方按钮可设置 API Key"
+            binding.btnAiReset.isEnabled = false
+        } else {
+            binding.tvAiTag.text = "READY"
+            binding.tvAiStatus.text = AiDirector.summarize(world) +
+                "\n进入游戏即生效 · 长按可改 Key"
+            binding.btnAiReset.isEnabled = true
+        }
+    }
+
+    private fun onAiGenerate() {
+        if (SettingsStore.aiKey(this).isBlank()) {
+            showAiSettings(askThenGenerate = true)
+            return
+        }
+        binding.btnAi.isEnabled = false
+        binding.tvAiTag.text = "THINK"
+        binding.tvAiStatus.text = "正在请求 ${SettingsStore.aiModel(this)} …\n（首次冷启动可能需要数秒）"
+        AiDirector.generate(this, "") { result ->
+            runOnUiThread {
+                binding.btnAi.isEnabled = true
+                result.onSuccess { json ->
+                    SettingsStore.setAiWorld(this, json)
+                    refreshAiStatus()
+                    MaterialAlertDialogBuilder(this)
+                        .setTitle("关卡已生成")
+                        .setMessage(
+                            AiDirector.summarize(json) +
+                                "\n\n进入《残响 RESIDUE》后，HUD 右上角会显示 AI 徽标。"
+                        )
+                        .setPositiveButton("立即开打") { _, _ -> launchGame() }
+                        .setNegativeButton("稍后", null)
+                        .show()
+                }.onFailure { e ->
+                    binding.tvAiTag.text = "FAIL"
+                    binding.tvAiStatus.text = "生成失败：${e.message ?: "未知错误"}\n已保留上一份关卡"
+                }
+            }
+        }
+    }
+
+    private fun onAiReset() {
+        SettingsStore.setAiWorld(this, null)
+        refreshAiStatus()
+    }
+
+    private fun showAiSettings(askThenGenerate: Boolean = false) {
+        val input = EditText(this).apply {
+            hint = "sk-..."
+            setText(SettingsStore.aiKey(this@MainActivity))
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setPadding(48, 36, 48, 36)
+        }
+        val box = FrameLayout(this).apply { addView(input) }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("大模型 API Key")
+            .setMessage(
+                "端点 ${SettingsStore.aiBase(this)}\n模型 ${SettingsStore.aiModel(this)}\n\n" +
+                    "Key 只存在本机 SharedPreferences，不会写入安装包或仓库。"
+            )
+            .setView(box)
+            .setPositiveButton("保存") { _, _ ->
+                SettingsStore.setAiKey(this, input.text?.toString())
+                refreshAiStatus()
+                if (askThenGenerate) onAiGenerate()
+            }
+            .setNegativeButton("取消", null)
+            .show()
     }
 
     private fun launchGame() {

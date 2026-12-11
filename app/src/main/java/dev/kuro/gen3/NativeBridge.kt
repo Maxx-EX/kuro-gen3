@@ -33,6 +33,9 @@ object NativeBridge {
     // ---- 输入 ----
     external fun touch(action: Int, pointerId: Int, x: Float, y: Float)
 
+    // ---- AI 内容注入（须在 attachWindow 之前调用）----
+    external fun setAiWorld(json: String?)
+
     // ---- 配置 ----
     external fun setConfig(quality: Int, sfx: Boolean)
     external fun isRunning(): Boolean

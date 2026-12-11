@@ -31,6 +31,13 @@ float k_engine_fps(void);
 int   k_engine_frame(void);
 int   k_engine_draw_calls(void);
 
+/* ------------------------------------------------------------------
+ * AI 内容注入（大模型由 Kotlin 侧调用，这里只接收校验后的 JSON 文本）
+ * 在 k_engine_start 之前调用即可生效；传 NULL 表示恢复内置关卡。
+ * ------------------------------------------------------------------ */
+void k_engine_set_ai_world(const char* json, int len);
+const char* k_engine_ai_world(int* len);
+
 /* 设置画质档位 0 高 / 1 均衡 / 2 省电 */
 void k_engine_set_quality(int q);
 /* 后处理参数（游戏层可写 flash / hurt 做打击反馈） */

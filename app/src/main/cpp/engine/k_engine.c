@@ -22,6 +22,28 @@ static k_post g_post;
 static float g_q_accum = 0.0f;
 static int g_q_frames = 0;
 
+static char* g_ai_world = NULL;
+static int g_ai_world_len = 0;
+
+void k_engine_set_ai_world(const char* json, int len) {
+    if (g_ai_world) { free(g_ai_world); g_ai_world = NULL; g_ai_world_len = 0; }
+    if (!json) return;
+    if (len <= 0) len = (int)strlen(json);
+    if (len <= 0) return;
+    if (len > 64 * 1024) len = 64 * 1024;
+    g_ai_world = (char*)malloc((size_t)len + 1);
+    if (!g_ai_world) { len = 0; return; }
+    memcpy(g_ai_world, json, (size_t)len);
+    g_ai_world[len] = 0;
+    g_ai_world_len = len;
+    KLOGI("AI 关卡数据已注入: %d 字节", len);
+}
+
+const char* k_engine_ai_world(int* len) {
+    if (len) *len = g_ai_world_len;
+    return g_ai_world;
+}
+
 static double now_seconds(void) {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);

@@ -1,8 +1,28 @@
+import java.util.Properties
+
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
 }
+
+/* --------------------------------------------------------------------------
+ * AI 关卡编剧（大模型）配置
+ *
+ * 优先级：环境变量 > 工程根目录的 kuro.ai.properties > 内置空值
+ * kuro.ai.properties 已被 .gitignore 排除，密钥不会进版本库。
+ * CI 上可通过 secrets 注入 KURO_AI_KEY / KURO_AI_BASE / KURO_AI_MODEL。
+ * ------------------------------------------------------------------------ */
+val aiProps = Properties().apply {
+    val f = rootProject.file("kuro.ai.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun aiConf(key: String, def: String): String =
+    System.getenv(key) ?: aiProps.getProperty(key) ?: def
+
+val aiBase = aiConf("KURO_AI_BASE", "https://discovery-api.intern-ai.org.cn/v1")
+val aiModel = aiConf("KURO_AI_MODEL", "deepseek-v4.1-flash-1017")
+val aiKey = aiConf("KURO_AI_KEY", "")
 
 android {
     namespace = "dev.kuro.gen3"
@@ -15,6 +35,10 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+
+        buildConfigField("String", "AI_BASE", "\"$aiBase\"")
+        buildConfigField("String", "AI_MODEL", "\"$aiModel\"")
+        buildConfigField("String", "AI_KEY", "\"$aiKey\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")

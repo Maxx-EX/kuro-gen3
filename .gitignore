@@ -17,3 +17,5 @@ Thumbs.db
 *.apk
 *.aab
 !app/kuro-debug.keystore
+# AI 密钥（本地，不进仓库）
+kuro.ai.properties

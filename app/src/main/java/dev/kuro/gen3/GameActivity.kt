@@ -34,6 +34,8 @@ class GameActivity : AppCompatActivity() {
         NativeBridge.setHost(this)
         NativeBridge.setAssetManager(assets)
         NativeBridge.setConfig(SettingsStore.quality(this), SettingsStore.sfx(this))
+        // 若本地已生成 AI 关卡，必须在渲染线程启动前注入
+        NativeBridge.setAiWorld(SettingsStore.aiWorld(this).ifBlank { null })
 
         vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator

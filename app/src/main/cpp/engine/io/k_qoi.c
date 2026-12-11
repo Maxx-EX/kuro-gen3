@@ -79,20 +79,12 @@ unsigned char* k_qoi_decode(const unsigned char* data, size_t size, int* out_w, 
         out[o + 3] = px.a;
     }
 
-    /* QOI 存储的行序是自上而下，GL 纹理坐标原点在左下：
-     * 这里直接垂直翻转，令 UV (0,0) 对应图像左上角，与精灵表直觉一致。 */
-    size_t stride = (size_t)w * 4;
-    unsigned char* tmp = (unsigned char*)malloc(stride);
-    if (tmp) {
-        for (uint32_t y = 0; y < h / 2; y++) {
-            unsigned char* a = out + (size_t)y * stride;
-            unsigned char* b = out + (size_t)(h - 1 - y) * stride;
-            memcpy(tmp, a, stride);
-            memcpy(a, b, stride);
-            memcpy(b, tmp, stride);
-        }
-        free(tmp);
-    }
+    /* 行序说明（重要，别再翻转）：
+     * QOI 自下而上？不——QOI 与 PNG 一样是「第 0 行在图像顶部」。
+     * glTexImage2D 把缓冲第 0 行当作 t=0，而 k_batch 把 t=0 映射到四边形上边缘，
+     * 因此缓冲行序与 UV 天然同向，**不需要**任何垂直翻转。
+     * （早期版本在这里做过一次翻转，导致整屏上下镜像、位图字体错行。）
+     */
 
     if (out_w) *out_w = (int)w;
     if (out_h) *out_h = (int)h;
