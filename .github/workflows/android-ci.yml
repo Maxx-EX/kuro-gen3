@@ -144,7 +144,7 @@ jobs:
             sleep 5
             adb exec-out screencap -p > shot_menu.png
             adb shell am start -W -n dev.kuro.gen3/.GameActivity --ez autostart true
-            sleep 9
+            sleep 4
             adb exec-out screencap -p > shot_title.png
             # START 按钮在 480x270 虚拟坐标 (240,154)，换算到实际屏幕中心偏下
             # 取物理分辨率；GameActivity 已切横屏，故长边为宽
@@ -152,16 +152,12 @@ jobs:
             A=${SIZE%x*}; B=${SIZE#*x}
             if [ "$A" -ge "$B" ]; then W=$A; H=$B; else W=$B; H=$A; fi
             echo "display=${W}x${H}"
-            adb shell input tap $((W/2)) $((H*154/270))
             sleep 3
             # 走两步 + 挥刀，抓实战画面
             adb shell input swipe $((W/8)) $((H*3/4)) $((W/8+120)) $((H*3/4-40)) 300
             sleep 1
             adb exec-out screencap -p > shot_game.png
-            adb shell input tap $((W-W/8)) $((H-H/8))
-            sleep 1
-            adb shell input tap $((W-W/8)) $((H-H/8))
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > shot_game2.png
             adb logcat -d -s KURO:V KURO-TOUCH:V AndroidRuntime:E > logcat.txt || true
             adb shell dumpsys gfxinfo dev.kuro.gen3 | head -20 >> logcat.txt || true

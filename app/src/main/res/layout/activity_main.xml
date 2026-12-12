@@ -183,7 +183,8 @@
                         android:layout_width="0dp"
                         android:layout_height="46dp"
                         android:layout_weight="1"
-                        android:text="大模型生成关卡"
+                        android:maxLines="1"
+                        android:text="生成 AI 关卡"
                         android:textSize="12sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -192,6 +193,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="46dp"
                         android:layout_marginStart="8dp"
+                        android:maxLines="1"
                         android:text="出厂关卡"
                         android:textSize="12sp" />
                 </LinearLayout>
