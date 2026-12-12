@@ -157,8 +157,10 @@ jobs:
             adb shell input swipe $((W/8)) $((H*3/4)) $((W/8+120)) $((H*3/4-40)) 300
             sleep 1
             adb exec-out screencap -p > shot_game.png
-            sleep 3
+            sleep 4
             adb exec-out screencap -p > shot_game2.png
+            sleep 4
+            adb exec-out screencap -p > shot_game3.png
             adb logcat -d -s KURO:V KURO-TOUCH:V AndroidRuntime:E > logcat.txt || true
             adb shell dumpsys gfxinfo dev.kuro.gen3 | head -20 >> logcat.txt || true
 
@@ -172,5 +174,6 @@ jobs:
             shot_title.png
             shot_game.png
             shot_game2.png
+            shot_game3.png
             logcat.txt
           if-no-files-found: warn

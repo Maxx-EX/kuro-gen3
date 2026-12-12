@@ -539,6 +539,7 @@ static void try_dash(void) {
 static void damage_player(int dmg) {
     if (P.invuln > 0.0f || G.state != ST_PLAY) return;
     P.hp -= dmg;
+    KLOGI("[DAMAGE] hp=%d/-%d wave=%d t=%.2f player=(%.0f,%.0f)", P.hp, dmg, G.wave + 1, G.t, P.pos.x, P.pos.y);
     P.invuln = 1.1f;
     P.hurt_flash = 1.0f;
     G.hurt = 1.0f;
@@ -1190,6 +1191,8 @@ static void start_run(void) {
     memset(PA, 0, sizeof(PA));
     memset(FT, 0, sizeof(FT));
     player_reset();
+    P.invuln = 1.5f;          /* 开局无敌，避免一波刷脸 */
+    KLOGI("[START] 开局 wave=1");
     snprintf(G.banner, sizeof(G.banner), "WAVE 01");
     G.banner_t = 1.2f;
   }
