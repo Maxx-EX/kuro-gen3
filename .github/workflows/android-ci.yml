@@ -147,10 +147,11 @@ jobs:
             sleep 8
             adb exec-out screencap -p > shot_title.png
             # START 按钮在 480x270 虚拟坐标 (240,154)，换算到实际屏幕中心偏下
-            # 横屏后取当前显示尺寸（避免竖屏物理尺寸算错坐标）
-            SIZE=$(adb shell dumpsys window displays | tr -d '\r' | grep -o 'cur=[0-9]*x[0-9]*' | head -1 | cut -d= -f2)
-            echo "display=$SIZE"
-            W=${SIZE%x*}; H=${SIZE#*x}
+            # 取物理分辨率；GameActivity 已切横屏，故长边为宽
+            SIZE=$(adb shell wm size | tr -d '\r' | grep -o '[0-9]\+x[0-9]\+' | head -1)
+            A=${SIZE%x*}; B=${SIZE#*x}
+            if [ "$A" -ge "$B" ]; then W=$A; H=$B; else W=$B; H=$A; fi
+            echo "display=${W}x${H}"
             adb shell input tap $((W/2)) $((H*154/270))
             sleep 3
             # 走两步 + 挥刀，抓实战画面
