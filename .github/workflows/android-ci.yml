@@ -163,7 +163,7 @@ jobs:
             adb shell input tap $((W-W/8)) $((H-H/8))
             sleep 2
             adb exec-out screencap -p > shot_game2.png
-            adb logcat -d -s KURO:V AndroidRuntime:E > logcat.txt || true
+            adb logcat -d -s KURO:V KURO-TOUCH:V AndroidRuntime:E > logcat.txt || true
             adb shell dumpsys gfxinfo dev.kuro.gen3 | head -20 >> logcat.txt || true
 
       - name: 上传冒烟产物

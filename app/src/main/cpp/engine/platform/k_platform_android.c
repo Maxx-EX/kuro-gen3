@@ -254,6 +254,12 @@ JNIEXPORT void JNICALL JNI_FN(back)(ARGS) {
 
 JNIEXPORT void JNICALL JNI_FN(touch)(ARGS, jint action, jint id, jfloat x, jfloat y) {
     (void)env; (void)thiz;
+    static int dbg = 0;
+    if (dbg < 8) {
+        dbg++;
+        KLOGI("touch a=%d id=%d raw=(%.1f,%.1f) surface=%dx%d",
+              (int)action, (int)id, x, y, k_gfx_surface_w(), k_gfx_surface_h());
+    }
     k_input_queue_event((int)action, (int)id, (float)x, (float)y);
 }
 

@@ -39,7 +39,16 @@ class GameSurfaceView @JvmOverloads constructor(
         NativeBridge.detachWindow()
     }
 
+    private var dbgTouch = 0
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (dbgTouch < 8) {
+            dbgTouch++
+            android.util.Log.i(
+                "KURO-TOUCH",
+                "action=${event.actionMasked} x=${event.x} y=${event.y} view=${width}x${height}"
+            )
+        }
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val i = event.actionIndex
