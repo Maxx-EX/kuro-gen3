@@ -161,6 +161,8 @@ static struct {
 } G;
 
 static k_camera CAM;
+
+static void start_run(void);   /* 前置声明：菜单开始 / QA autostart 共用 */
 static player_t  P;
 static enemy_t   E[MAX_ENEMIES];
 static proj_t    PR[MAX_PROJ];
@@ -1166,6 +1168,32 @@ static void draw_hud(void) {
 }
 
 /* --------------------------- 菜单 ---------------------------------- */
+/* 开新一局（菜单按钮与 QA autostart 共用） */
+static void start_run(void) {
+    G.state = ST_PLAY;
+    G.t = 0.0f;
+    G.wave = -1;
+    G.score = 0;
+    G.kills = 0;
+    G.combo = 0;
+    G.combo_best = 0;
+    G.comboT = 0.0f;
+    G.wave_gap = 0.6f;
+    G.spawn_left = 0;
+    G.freeze = 0.0f;
+    G.flash = 0.0f;
+    G.hurt = 0.0f;
+    G.banner[0] = 0;
+    G.banner_t = 0.0f;
+    memset(E, 0, sizeof(E));
+    memset(PR, 0, sizeof(PR));
+    memset(PA, 0, sizeof(PA));
+    memset(FT, 0, sizeof(FT));
+    player_reset();
+    snprintf(G.banner, sizeof(G.banner), "WAVE 01");
+    G.banner_t = 1.2f;
+  }
+
 static void draw_menu(float t) {
     /* 压暗背景 */
     k_ui_rect(0, 0, VW, VH, kcolor_rgba(0.02f, 0.03f, 0.04f, 0.72f));
@@ -1179,21 +1207,8 @@ static void draw_menu(float t) {
                      kcolor_hex(0x6E7987FF));
 
     krect start = krect_make(VW * 0.5f - 78.0f, 132.0f, 156.0f, 44.0f);
-    if (k_ui_button("START", start, 1.4f, true)) {
-        G.state = ST_PLAY;
-        G.t = 0.0f;
-        G.wave = -1;
-        G.score = 0;
-        G.kills = 0;
-        G.combo = 0;
-        G.comboT = 0.0f;
-        G.wave_gap = 0.6f;
-        G.spawn_left = 0;
-        memset(E, 0, sizeof(E));
-        memset(PR, 0, sizeof(PR));
-        memset(PA, 0, sizeof(PA));
-        memset(FT, 0, sizeof(FT));
-        player_reset();
+    if (k_ui_button("START", start, 1.2f, true)) {
+        start_run();
         sfx(KSND_UI, 0.8f, 1.0f);
     }
 
@@ -1321,6 +1336,8 @@ static void game_resize(int w, int h) {
 }
 
 static void game_update(float dt) {
+    /* QA / 冒烟测试：带 --ez autostart true 启动时直接进战斗 */
+    if (G.state == ST_MENU && k_engine_autostart() && G.t > 0.25f) start_run();
     G.t += dt;
     G.flash = KURO_MAX(0.0f, G.flash - dt * 4.5f);
     G.hurt = KURO_MAX(0.0f, G.hurt - dt * 2.6f);

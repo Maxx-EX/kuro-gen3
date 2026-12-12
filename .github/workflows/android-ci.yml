@@ -143,8 +143,8 @@ jobs:
             adb shell am start -W -n dev.kuro.gen3/.MainActivity
             sleep 5
             adb exec-out screencap -p > shot_menu.png
-            adb shell am start -W -n dev.kuro.gen3/.GameActivity
-            sleep 8
+            adb shell am start -W -n dev.kuro.gen3/.GameActivity --ez autostart true
+            sleep 9
             adb exec-out screencap -p > shot_title.png
             # START 按钮在 480x270 虚拟坐标 (240,154)，换算到实际屏幕中心偏下
             # 取物理分辨率；GameActivity 已切横屏，故长边为宽

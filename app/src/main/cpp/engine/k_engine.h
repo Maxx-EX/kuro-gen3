@@ -38,6 +38,10 @@ int   k_engine_draw_calls(void);
 void k_engine_set_ai_world(const char* json, int len);
 const char* k_engine_ai_world(int* len);
 
+/* 跳过标题菜单直接进战斗（QA / 冒烟测试用） */
+void k_engine_set_autostart(bool on);
+bool k_engine_autostart(void);
+
 /* 设置画质档位 0 高 / 1 均衡 / 2 省电 */
 void k_engine_set_quality(int q);
 /* 后处理参数（游戏层可写 flash / hurt 做打击反馈） */

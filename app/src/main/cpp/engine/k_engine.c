@@ -22,6 +22,11 @@ static k_post g_post;
 static float g_q_accum = 0.0f;
 static int g_q_frames = 0;
 
+static volatile bool g_autostart = false;
+
+void k_engine_set_autostart(bool on) { g_autostart = on; }
+bool k_engine_autostart(void) { return g_autostart; }
+
 static char* g_ai_world = NULL;
 static int g_ai_world_len = 0;
 

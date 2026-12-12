@@ -33,6 +33,9 @@ object NativeBridge {
     // ---- 输入 ----
     external fun touch(action: Int, pointerId: Int, x: Float, y: Float)
 
+    /** 跳过标题菜单直接进战斗（QA / 自动化冒烟） */
+    external fun setAutostart(on: Boolean)
+
     // ---- AI 内容注入（须在 attachWindow 之前调用）----
     external fun setAiWorld(json: String?)
 

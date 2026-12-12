@@ -263,6 +263,11 @@ JNIEXPORT void JNICALL JNI_FN(touch)(ARGS, jint action, jint id, jfloat x, jfloa
     k_input_queue_event((int)action, (int)id, (float)x, (float)y);
 }
 
+JNIEXPORT void JNICALL JNI_FN(setAutostart)(ARGS, jboolean on) {
+    (void)env; (void)thiz;
+    k_engine_set_autostart(on == JNI_TRUE);
+}
+
 /* Kotlin 侧调用大模型生成关卡后，把校验过的 JSON 交给引擎 */
 JNIEXPORT void JNICALL JNI_FN(setAiWorld)(ARGS, jstring json) {
     (void)thiz;
